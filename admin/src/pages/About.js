@@ -11,6 +11,8 @@ const About = () => {
         description: '',
         mission: '',
         vision: '',
+        homeTitle: '',
+        homeDescription: '',
     });
     const [message, setMessage] = useState({ type: '', text: '' });
 
@@ -27,6 +29,8 @@ const About = () => {
                 description: response.data.description || '',
                 mission: response.data.mission || '',
                 vision: response.data.vision || '',
+                homeTitle: response.data.homeTitle || '',
+                homeDescription: response.data.homeDescription || '',
             });
             setLoading(false);
         } catch (error) {
@@ -67,6 +71,8 @@ const About = () => {
         data.append('description', formData.description);
         data.append('mission', formData.mission);
         data.append('vision', formData.vision);
+        data.append('homeTitle', formData.homeTitle);
+        data.append('homeDescription', formData.homeDescription);
 
         try {
             await api.put('/about', data, {
@@ -113,6 +119,35 @@ const About = () => {
             <div className="card">
                 {editing ? (
                     <form onSubmit={handleSubmit}>
+                        <div className="form-section-title mb-3 border-bottom pb-2">
+                            <h4>Home Page Intro Section</h4>
+                        </div>
+                        <div className="form-group">
+                            <label className="form-label">Home Intro Title</label>
+                            <input
+                                type="text"
+                                name="homeTitle"
+                                className="form-control"
+                                value={formData.homeTitle}
+                                onChange={handleChange}
+                                placeholder="Short intro title for Home page"
+                            />
+                        </div>
+                        <div className="form-group">
+                            <label className="form-label">Home Intro Description</label>
+                            <textarea
+                                name="homeDescription"
+                                className="form-control"
+                                value={formData.homeDescription}
+                                onChange={handleChange}
+                                rows="3"
+                                placeholder="Short intro description for Home page"
+                            ></textarea>
+                        </div>
+
+                        <div className="form-section-title mb-3 mt-4 border-bottom pb-2">
+                            <h4>Primary About Content</h4>
+                        </div>
                         <div className="form-group">
                             <label className="form-label">Title *</label>
                             <input
@@ -206,6 +241,14 @@ const About = () => {
                             <div className="mt-3">
                                 <h4>Vision</h4>
                                 <p>{about.vision}</p>
+                            </div>
+                        )}
+                        <hr className="my-4" />
+                        <h4 className="mb-3">Home Page Intro</h4>
+                        {(about?.homeTitle || about?.homeDescription) && (
+                            <div>
+                                <h5>{about?.homeTitle}</h5>
+                                <p>{about?.homeDescription}</p>
                             </div>
                         )}
                         {about?.imageUrl && (

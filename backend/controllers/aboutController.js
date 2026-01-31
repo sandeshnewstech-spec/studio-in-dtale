@@ -85,6 +85,8 @@ exports.updateAbout = async (req, res) => {
         if (description) about.description = description;
         if (mission) about.mission = mission;
         if (vision) about.vision = vision;
+        if (req.body.homeTitle !== undefined) about.homeTitle = req.body.homeTitle;
+        if (req.body.homeDescription !== undefined) about.homeDescription = req.body.homeDescription;
 
         if (req.body.services) {
             try {

@@ -203,18 +203,20 @@ const Home = () => {
                                 <img src="/studio-logo.png" alt="Studio In D-tale" style={{ width: '200px', display: 'block' }} />
                             </div>
 
-                            <h2 className="section-title" style={{ marginBottom: '1.5rem', fontSize: '2.5rem', textAlign: 'center' }}>Studio In D-tale</h2>
+                            <h2 className="section-title" style={{ marginBottom: '1.5rem', fontSize: '2.5rem', textAlign: 'center' }}>{about?.homeTitle || about?.title || 'Studio In D-tale'}</h2>
 
                             <div className="about-description" style={{ fontSize: '1.2rem', lineHeight: '1.8' }}>
-                                <p>
-                                    Studio In D-tale (stylized as Studio-In-Dtale) is an Ahmedabad-based multidisciplinary architecture and interior design studio, established in 2013. Led by founding partners Dhara Shah, Pooja Shah, and Birju Shah, the studio is known for its experimental, art-driven, and materially expressive approach to design.
-                                </p>
-                                <p>
-                                    With a growing portfolio of residential, commercial, hospitality, and retail projects, Studio In D-tale has emerged as one of the most influential design practices in India-consistently recognized by Architectural Digest India’s AD100 and other leading global design platforms.
-                                </p>
-                                <p>
-                                    The studio approaches every project as a bespoke spatial narrative, shaped by the client’s aspirations, cultural context, and an evolving design language rooted in material honesty and craft.
-                                </p>
+                                {(about?.homeDescription || about?.description) ? (
+                                    (about?.homeDescription || about?.description).split('\n').map((paragraph, index) => (
+                                        <p key={index} style={{ marginBottom: '1rem' }}>
+                                            {paragraph}
+                                        </p>
+                                    ))
+                                ) : (
+                                    <p>
+                                        Studio In D-tale (stylized as Studio-In-Dtale) is an Ahmedabad-based multidisciplinary architecture and interior design studio, established in 2013. Led by founding partners Dhara Shah, Pooja Shah, and Birju Shah, the studio is known for its experimental, art-driven, and materially expressive approach to design.
+                                    </p>
+                                )}
                             </div>
                             <div style={{ width: '100%', height: '1px', background: '#e0e0e0', margin: '3rem auto 1rem', maxWidth: '80%' }}></div>
                         </div>

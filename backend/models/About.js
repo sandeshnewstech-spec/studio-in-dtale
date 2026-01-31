@@ -21,6 +21,14 @@ const aboutSchema = new mongoose.Schema({
         type: String,
         default: '',
     },
+    homeTitle: {
+        type: String,
+        default: '',
+    },
+    homeDescription: {
+        type: String,
+        default: '',
+    },
     services: [{
         title: String,
         description: String,
