@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 120">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&amp;family=Montserrat:wght@300&amp;display=swap');
+    </style>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#C5A059;stop-opacity:1" />
+      <stop offset="40%" style="stop-color:#E6C785;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#B48E43;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(15, 15)">
+     <rect x="0" y="0" width="90" height="90" fill="none" stroke="url(#goldGrad)" stroke-width="2" />
+     <rect x="5" y="5" width="80" height="80" fill="#1a1a1a" />
+     <path d="M25 20 H65 M25 70 H65 M45 20 V70" stroke="url(#goldGrad)" stroke-width="3" fill="none" />
+     <path d="M25 20 L25 70 M65 20 L65 70" stroke="url(#goldGrad)" stroke-width="1.5" fill="none" />
+     <path d="M45 20 L25 45 H65 L45 20" fill="url(#goldGrad)" opacity="0.3" /> 
+  </g>
+
+  <line x1="125" y1="20" x2="125" y2="100" stroke="#C5A059" stroke-width="1" opacity="0.5" />
+
+  <g transform="translate(145, 0)">
+    <text x="0" y="55" font-family="'Cinzel', serif" font-weight="700" font-size="42" fill="url(#goldGrad)" letter-spacing="2">STUDIO IN D-TALE</text>
+    <text x="2" y="85" font-family="'Montserrat', sans-serif" font-weight="300" font-size="14" fill="#C5A059" letter-spacing="4" text-transform="uppercase">Interior + Architecture</text>
+  </g>
+</svg>

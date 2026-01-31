@@ -1,0 +1,157 @@
+.architecture-interior-page {
+    margin-top: 70px;
+}
+
+/* Aesthetic update for page header */
+.page-header {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+    color: var(--surface);
+    padding: 10rem 0 6rem;
+    /* Increased padding for grand feel */
+    text-align: center;
+    position: relative;
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+    /* Elegant modern shape */
+    margin-bottom: 2rem;
+}
+
+.page-header h1 {
+    color: var(--accent);
+    /* Premium Gold Color */
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    font-family: var(--font-heading);
+}
+
+.page-header p {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.categories-section {
+    /* Transparent to show global texture */
+    background: transparent;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    /* More generous spacing */
+    padding-bottom: 4rem;
+}
+
+@media (max-width: 1200px) {
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.category-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    /* Deeper shadow */
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    height: 350px;
+    /* Adjusted height for 4-column layout */
+    cursor: pointer;
+}
+
+.category-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 25px 50px rgba(197, 160, 89, 0.3);
+    /* Gold glow on hover */
+}
+
+.category-image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.category-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+    /* Slower, smoother zoom */
+}
+
+.category-card:hover .category-image img {
+    transform: scale(1.15);
+}
+
+.category-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0.1) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    color: var(--surface);
+    transition: all 0.5s ease;
+    opacity: 0.9;
+}
+
+.category-card:hover .category-overlay {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0.2) 100%);
+    padding-bottom: 4rem;
+    /* Subtle move up effect */
+}
+
+.category-overlay h3 {
+    color: var(--surface);
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.category-overlay p {
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1rem;
+}
+
+.view-projects-btn {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: var(--transition);
+}
+
+.category-card:hover .view-projects-btn {
+    transform: translateX(10px);
+}
+
+.no-data {
+    text-align: center;
+    padding: 4rem 0;
+}
+
+.no-data p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card {
+        height: 350px;
+    }
+
+    .page-header {
+        padding: 3rem 0 2rem;
+    }
+}

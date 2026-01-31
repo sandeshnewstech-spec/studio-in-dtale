@@ -1,0 +1,135 @@
+/* Login Split Layout */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4f4f4;
+    padding: 2rem;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 1000px;
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.login-split {
+    display: flex;
+    flex-direction: row;
+    height: 700px;
+    /* Base height for desktop */
+}
+
+/* Left: Form Wrapper */
+.login-form-wrapper {
+    flex: 1;
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: white;
+}
+
+.login-header {
+    background: transparent;
+    color: var(--text-primary);
+    text-align: left;
+    padding: 0 0 2rem;
+    border-bottom: none;
+}
+
+.login-form {
+    padding: 0;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+.form-control:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.2);
+}
+
+.login-footer {
+    margin-top: auto;
+    text-align: center;
+    padding-top: 2rem;
+    border-top: none;
+    background: transparent;
+}
+
+/* Right: Image Wrapper */
+.login-image-wrapper {
+    flex: 1;
+    background: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 4rem;
+}
+
+.login-image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.8) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 4rem;
+    text-align: left;
+}
+
+.login-image-overlay h3 {
+    color: #fff;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    font-family: 'Playfair Display', serif;
+}
+
+.login-image-overlay p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .login-split {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .login-image-wrapper {
+        display: none;
+    }
+
+    .login-form-wrapper {
+        padding: 2rem;
+    }
+}
